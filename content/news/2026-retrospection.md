@@ -10,17 +10,17 @@ summary: "A retrospection on the past year (take four)"
 ---
 
 Two thousand twenty... seven. Has a nice ring to it, doesn't it?  
-It's been 365 days since we've last done this so I thought we should do another retrospection on the past year.
+It's been 365 days since we last did this, so I thought I should write another retrospective on the past year.
 
 ## A note on adoption
-As Mojang [has announced](https://www.minecraft.net/en-us/article/minecraft-new-version-numbering-system) over an year ago, starting in 2026 Minecraft has a new versioning scheme.
-As a result, they have released four drops in 2026: 26.1, 26.2, 26.3 and 26.4. Of these four, the first one has received the most attention, which is however lower than that of 1.21.1. This can probably be attributed to the various refactors of the past year, especially rendering related ones, as the game has slowly migrated towards Vulkan by-default.
-That said, since Vulkan has finally become the default engine it is only reasonable to assume that the rate of changes will "calm down" and there are signs that 26.4 or one of the first drops of 2027 will become more popular than the rest of the 26.x lifecycle.
+As Mojang [has announced](https://www.minecraft.net/en-us/article/minecraft-new-version-numbering-system) over a year ago, starting in 2026 Minecraft has a new versioning scheme.
+As a result, they released four drops in 2026: 26.1, 26.2, 26.3 and 26.4. Of these four, the first received the most attention, though that was still lower than that of 1.21.1. This can probably be attributed to the various refactors of the past year, especially rendering-related ones, as the game has slowly migrated toward Vulkan by default.
+That said, since Vulkan has finally become the default engine, it is reasonable to assume that the rate of changes will "calm down", and there are signs that 26.4 or one of the first drops of 2027 will become more popular than the rest of the 26.x lifecycle.
 
-As always, even though most of our efforts are focused on the latest Minecaft version, we promise to stand up to our promise of supporting every single version and will continue to do so as long as there is demand.
+As always, even though most of our efforts are focused on the latest Minecraft version, we will continue to honour our commitment to support every single version as long as there is demand.
 
 ## The Changes
-While this year might have been less... eventful as far as NeoForge goes, we have still made quite a few changes that are worth noting:
+While this year might have been less eventful as far as NeoForge goes, we have still made quite a few changes that are worth noting:
 
 Let's start with the first version of the year, [26.1](../26.1release) (hotfixed up to 26.1.2):
 - Added an API to register [custom `GameRuleType`s](https://github.com/neoforged/NeoForge/commit/bc01818bd1b37e966cc17994a88ddce3c759d911);
@@ -32,12 +32,12 @@ Let's start with the first version of the year, [26.1](../26.1release) (hotfixed
 
 Moving on to 26.2:
 - An API for registering [custom `FeatureRenderer`s](https://github.com/neoforged/NeoForge/pull/3199) has been implemented;
-- Mods and datapack can now grant or revoke the [`neoforge:gliding_flight` attribute](https://github.com/neoforged/NeoForge/pull/3192) to control a player's ability to fly similarly to an elytra;
+- Mods and datapacks can now grant or revoke the [`neoforge:gliding_flight` attribute](https://github.com/neoforged/NeoForge/pull/3192) to control a player's ability to fly similarly to an elytra;
 - Item tooltips can now be [inserted precisely](https://github.com/neoforged/NeoForge/pull/3132) between vanilla and other component-sourced elements;
-- Custom blocks can now [override `getRelocability`](https://github.com/neoforged/NeoForge/pull/3231) to declare whether they can be relocated from a given position. This method has to be utilised by mods that relocate blocks;
-- The mod list screen has been [overhauled](https://github.com/neoforged/NeoForge/pull/3073) to improve useability, and two properties have been added to the `neoforge.mods.toml` specification:
+- Custom blocks can now [override `getRelocability`](https://github.com/neoforged/NeoForge/pull/3231) to declare whether they can be relocated from a given position. Mods that relocate blocks have to use this method;
+- The mod list screen has been [overhauled](https://github.com/neoforged/NeoForge/pull/3073) to improve usability, and two properties have been added to the `neoforge.mods.toml` specification:
   - Under `[[mods]]`: `iconFile` as a path to a root resource or pack resource to a suitable icon. The icon is rendered as a 24px × 24px square. (Can also be specified at the top-level, like `logoFile`.)
-  - At the top-level: `licenseURL` as a URL to a link for the associated license.  
+  - At the top level: `licenseURL` as a link to the associated license.  
   
   The existing `logoFile` property has been renamed to `bannerFile`.
   Banners (`bannerFile`) and icons (`iconFile`) can be specified in any of three ways:
@@ -48,7 +48,7 @@ Moving on to 26.2:
 
 As for 26.3:
 - With vanilla introducing `BlockTransformer` as a generic method of transforming blocks using items, we have added [two datamaps](https://github.com/neoforged/NeoForge/pull/3509) to facilitate easier customisation of transformers (`neoforge:transformables` and `neoforge:block_transform_appenders`);
-- Advanced datamaps can now provide [client-side default values](https://github.com/neoforged/NeoForge/pull/3747) when the player connects to a vanilla server, and [opt-out of supporting attachment via tags](https://github.com/neoforged/NeoForge/pull/3526);
+- Advanced datamaps can now provide [client-side default values](https://github.com/neoforged/NeoForge/pull/3747) when the player connects to a vanilla server, and [opt out of tag-based attachment](https://github.com/neoforged/NeoForge/pull/3526);
 - Implemented an API used to register [custom reloadable datapack registries](https://github.com/neoforged/NeoForge/pull/3527);
 - The `/config` command [has been removed](https://github.com/neoforged/NeoForge/pull/3547) as players can use the configuration screen;
 - The `SERVER` config type [has been renamed](https://github.com/neoforged/NeoForge/pull/3384) to `SYNCED` and the `COMMON` one to `LOCAL` to better reflect their lifecycle, and reduce confusion;
@@ -57,16 +57,16 @@ As for 26.3:
 
 And lastly, some of the changes made to 26.4 (hotfixed to 26.4.1), the last version of the 26.X lifecycle:
 - The mod ID of vanilla data providers is now a [parameter of the `PackOutput`](https://github.com/neoforged/NeoForge/pull/3833) instead of a constructor argument, alongside a few other miscellaneous datagen API changes described in [this pull request](https://github.com/neoforged/NeoForge/pull/3775);
-- A `DependentDeferredRegister` as a specialised `DeferredRegister` for client-only registries whose values are dependant on other registry entries (such as `ScreenConstructor`s).
+- A `DependentDeferredRegister`, a specialised `DeferredRegister` for client-only registries whose values depend on other registry entries (such as `ScreenConstructor`s).
 
 ### Mixin changes
 Fabric's Mixin fork (which NeoForge also uses) has been improved in the last year, with two notable features:
-- Mixins can now be used to add [new values to enums](https://github.com/FabricMC/Mixin/pull/199) that are not `IExtensibleEnum` (for those you must use our enum extension feature), though this feature must be used carefully as to ensure that the extended values do not reach vanilla switch cases that lack a fallback branch;
-- Lambdas can be now be [targetted more reliably](https://github.com/FabricMC/Mixin/pull/235) by method selectors.
+- Mixins can now be used to add [new values to enums](https://github.com/FabricMC/Mixin/pull/199) that are not `IExtensibleEnum` (for those, you must use our enum extension feature), though this feature must be used carefully to ensure that the extended values do not reach vanilla switch cases that lack a fallback branch;
+- Lambdas can now be [targeted more reliably](https://github.com/FabricMC/Mixin/pull/235) by method selectors.
 
 ## WhatAmIForgingUp
-[WhatAmIForgingUp](https://github.com/NeoForged/WhatAmIForgingUp) (also known as, yes, WAIFU) is our tool that downloads and indexes every mod published to Modrinth and CurseForge in order to collect information about the classes and APIs used by them. We use it in order to find the mods that will be affected by breaking changes we make and
-to analyse the way our APIs are used. This year we have also developed a [frontend](https://waifu.neoforged.net/) for it, which, while still a work-in-progress, is usable and contains various queries that you can run yourself. WAIFU tracks not only usages of NeoForge and vanilla classes, but also mod classes, meaning you can use it to find mods that
+[WhatAmIForgingUp](https://github.com/NeoForged/WhatAmIForgingUp) (also known as, yes, WAIFU) is our tool that downloads and indexes every mod published to Modrinth and CurseForge to collect information about the classes and APIs they use. We use it to find the mods that will be affected by breaking changes we make and
+to analyse the way our APIs are used. This year we have also released a [frontend](https://waifu.neoforged.net/) for it, which, while still a work in progress, contains various queries that you can run yourself. WAIFU tracks not only usages of NeoForge and vanilla classes, but also mod classes, meaning you can use it to find mods that
 use your own APIs or mixin into your classes. Neat (😉), right?
 
 We have rather ambitious plans for this project in 2027, including the possibility of automatically creating issue reports on the repositories of mods affected by breaking changes, so stay tuned for further announcements!
@@ -82,18 +82,17 @@ Next, let's take a look at how fast we've released initial versions for new Mine
 
 As for the Discord server: in the past 120 days, over 180000 messages have been sent in the server, and over 830 servers are following our announcement channels.
 
-Moving on to maven statistics: in 2026, our maven repository has served over 2.6 billion requests (85% than in the previous year), totalling to over 930 terrabytes of traffic (142% more), averaging at 2.5 terrabytes per day. 42% of the requests came from Europe (compared to 47% in 2025), 40% from North America (compared to 38% in 2025), 11% from Asia, 5% from South America and 1% from Oceania, the remainder coming from Africa. In terms of data centers, 15% of the requests were served from Moscow and another 15% from Los Angeles, 10% from Frankfurt, and 9% from Amsterdam.
+Moving on to Maven statistics: in 2026, our Maven repository served over 2.6 billion requests (85% more than in the previous year), totalling over 930 terabytes of traffic (142% more), averaging 2.5 terabytes per day. 42% of the requests came from Europe (compared to 47% in 2025), 40% from North America (compared to 38% in 2025), 11% from Asia, 5% from South America and 1% from Oceania, with the remainder coming from Africa. In terms of data centres, 15% of the requests were served from Moscow and another 15% from Los Angeles, 10% from Frankfurt, and 9% from Amsterdam.
 
-Traffic was at a peak in December, when we served 124 terrabytes worth of files, requests peaking in the same month, at 350 million. The file that used up most of the bandwidth remains (3rd year in a row) the 1.21.1 [NeoForm](https://github.com/neoforged/neoform) artifact (which is used by all installations of NeoForge, in both production and development environments), being requested over 12 million times, representing 16 terrabytes (1.7%) of the total traffic.
+Traffic peaked in December, when we served 124 terabytes worth of files, with requests also peaking in the same month at 350 million. The file that used the most bandwidth remains (for the third year in a row) the 1.21.1 [NeoForm](https://github.com/neoforged/neoform) artifact (which is used by all installations of NeoForge, in both production and development environments), having been requested over 12 million times and accounting for 16 terabytes (1.7%) of the total traffic.
 
 And finally, one more person has joined our team in 2026.
 
 # ...and a happy New Year
 Here we find ourselves, wishing 2027 a warm welcome. The past year has certainly brought significant changes to the modded community, and we're eagerly looking forward to what's to come.
 
-Our team and the community we've built is grateful to everyone that has contributed to our projects in the past year - team members and outside collaborators alike. NeoForge's growth has been geniunely overwhelming, and I hope you are enjoying all of our changes. We're always open to suggestions, and we encourage anyone to join our [Discord server](https://discord.neoforged.net) and share their thoughts.
+Our team and the community we've built are grateful to everyone who has contributed to our projects in the past year - team members and outside collaborators alike. NeoForge's growth has been genuinely overwhelming, and I hope you are enjoying all of our changes. We're always open to suggestions, and we encourage anyone to join our [Discord server](https://discord.neoforged.net) and share their thoughts.
 
 After all, this is a volunteer-run project, and it simply wouldn't have been possible without the remarkable support we've received from the community. We're grateful for your trust, and we hope we haven't let you down!
 
 Happy 2027, everyone, and as always, **happy porting**! 🎉
-
