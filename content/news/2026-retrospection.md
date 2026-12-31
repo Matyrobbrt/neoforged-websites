@@ -91,7 +91,7 @@ And finally, one more person has joined our team in 2026.
 # ...and a happy New Year
 Here we find ourselves, wishing 2027 a warm welcome. The past year has certainly brought significant changes to the modded community, and we're eagerly looking forward to what's to come.
 
-Our team and the community we've built are grateful to everyone who has contributed to our projects in the past year - team members and outside collaborators alike. NeoForge's growth has been genuinely overwhelming, and I hope you are enjoying all of our changes. We're always open to suggestions, and we encourage anyone to join our [Discord server](https://discord.neoforged.net) and share their thoughts.
+On behalf of the entire NeoForge team and community, I'd like to extend our heartfelt thanks to everyone who has contributed to our projects over the past year. As always, we encourage everyone to join our [Discord server](https://discord.neoforged.net) and share their thoughts and ideas. And if you'd like to see an area of the game documented, feel free to open an issue on the [repository](https://github.com/neoforged/Documentation).
 
 After all, this is a volunteer-run project, and it simply wouldn't have been possible without the remarkable support we've received from the community. We're grateful for your trust, and we hope we haven't let you down!
 
